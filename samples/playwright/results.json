@@ -1,0 +1,284 @@
+{
+  "suites": [
+    {
+      "title": "api/errors.spec.ts",
+      "file": "api/errors.spec.ts",
+      "specs": [
+        {
+          "title": "returns 404 for an unknown product",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 1069,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "returns 401 for invoices without a token",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 473,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "returns 401 for invoices with a malformed token",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 986,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "matches the 401 error schema for users/me without a token",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 474,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "returns 422 with required field errors for empty registration",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 493,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "returns 401 for an empty login request",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 597,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "rejects an unknown sort column without a server error",
+          "ok": true,
+          "tags": [],
+          "file": "api/errors.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "failed",
+              "status": "expected",
+              "annotations": [
+                {
+                  "type": "issue",
+                  "description": "Known bug TS-002: unknown sort column returns HTTP 500"
+                },
+                {
+                  "type": "fail"
+                }
+              ],
+              "results": [
+                {
+                  "status": "failed",
+                  "duration": 498,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    },
+    {
+      "title": "unit/reseed-guard.spec.ts",
+      "file": "unit/reseed-guard.spec.ts",
+      "specs": [
+        {
+          "title": "starts immediately outside the reset window",
+          "ok": true,
+          "tags": [],
+          "file": "unit/reseed-guard.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 12,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "waits until hh:05 of the next hour when started from hh:57",
+          "ok": true,
+          "tags": [],
+          "file": "unit/reseed-guard.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 1,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "waits until hh:05 of the same hour when started just after the reset",
+          "ok": true,
+          "tags": [],
+          "file": "unit/reseed-guard.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 3,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "waits across midnight",
+          "ok": true,
+          "tags": [],
+          "file": "unit/reseed-guard.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 0,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "applies only to the public demo and can be switched off",
+          "ok": true,
+          "tags": [],
+          "file": "unit/reseed-guard.spec.ts",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "expectedStatus": "passed",
+              "status": "expected",
+              "annotations": [],
+              "results": [
+                {
+                  "status": "passed",
+                  "duration": 2,
+                  "retry": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "stats": {
+    "expected": 12,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  }
+}
