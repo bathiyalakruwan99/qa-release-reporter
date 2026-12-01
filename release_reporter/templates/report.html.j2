@@ -127,6 +127,9 @@
     </section>
     <section>
       {{ counts_table("Tests by status", "Status", tests_by_status) }}
+      {% if flaky is defined %}
+      <p>Flaky tests: {{ flaky }}. Unlinked tests: {{ unlinked }}.</p>
+      {% endif %}
     </section>
     <section>
       <h2>Requirements</h2>

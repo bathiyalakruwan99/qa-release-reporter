@@ -1,0 +1,5 @@
+Issue key,Summary,Priority,Status,Labels,Component/s,Assignee
+TOY-1,Checkout fails to submit,Highest,In Progress,release-blocker,checkout,Developer A
+TOY-2,Catalog heading wraps early,Medium,Done,-,catalog,Developer B
+TOY-3,Checkout confirm button stays disabled,High,To Do,release-blocker ui,checkout,
+TOY-4,Sign-in hint has a typo,Low,Closed,-,auth,Developer A
