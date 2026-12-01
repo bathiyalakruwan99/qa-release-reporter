@@ -1,0 +1,1 @@
+[{"id":"BUG-1","severity":"critical","status":"open","blocking":true,"module":"checkout","assignee":"Developer A"},{"id":"BUG-2","severity":"medium","status":"closed","blocking":false,"module":"catalog","assignee":"Developer B"}]

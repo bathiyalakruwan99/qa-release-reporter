@@ -1,0 +1,1 @@
+[{"id":"T1","requirement":"R1","status":"passed"},{"id":"T2","requirement":"R1","status":"failed"},{"id":"T3","requirement":"R2","status":"not_run"},{"id":"T4","requirement":"R2","status":"blocked"}]
