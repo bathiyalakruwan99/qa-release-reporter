@@ -105,3 +105,7 @@ CI: `.github/workflows/tests.yml` runs the tests and the `--sample` report on Py
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Learning guide
+
+[LEARNING.md](LEARNING.md) explains every source file, function, business rule and test for a reader new to Python.
