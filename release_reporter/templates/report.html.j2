@@ -101,7 +101,9 @@
                 {{ metric_value(gate.actual, metric.numerator, metric.denominator) }}
               {% endif %}
               </td>
-              <td class="gate-status {{ gate.status | lower | replace('_', '-') }}">{{ gate.status | replace('_', ' ') }}</td>
+              {% set status_class = gate.status | lower | replace('_', '-') %}
+              {% set status_label = gate.status | replace('_', ' ') %}
+              <td class="gate-status {{ status_class }}">{{ status_label }}</td>
               <td>{{ gate.reason }}</td>
             </tr>
           {% endfor %}

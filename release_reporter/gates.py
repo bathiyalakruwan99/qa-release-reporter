@@ -30,11 +30,16 @@ def evaluate_gates(metrics, policy, data_issues):
             reason = f"policy threshold {threshold_key} is missing"
         elif actual == "N/A":
             reason = "metric is N/A"
-        elif compare(Fraction(metric["numerator"], metric["denominator"]), Fraction(str(threshold))):
-            status = "MET"
-            reason = "threshold met"
         else:
-            reason = "unrounded metric does not meet threshold"
+            # Compare exact fractions because a value displayed as 0.95
+            # can still be below a minimum threshold of 0.95.
+            actual_ratio = Fraction(metric["numerator"], metric["denominator"])
+            threshold_ratio = Fraction(str(threshold))
+            if compare(actual_ratio, threshold_ratio):
+                status = "MET"
+                reason = "threshold met"
+            else:
+                reason = "unrounded metric does not meet threshold"
 
         gates.append({
             "name": name,

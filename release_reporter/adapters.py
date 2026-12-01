@@ -98,13 +98,20 @@ def load_playwright(path, data_issues, *, requirement_map=None):
             tags = spec.get("tags", [])
             if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
                 raise ValueError("tags must be an array of strings")
-            requirement = next((tag[1:] for tag in tags if re.fullmatch(r"@R[0-9]+", tag)), links.get(file))
+            requirement = links.get(file)
+            for tag in tags:
+                if re.fullmatch(r"@R[0-9]+", tag):
+                    requirement = tag[1:]
+                    break
 
             for test in _object_list(spec, "tests"):
                 project = _text_field(test, "projectName")
                 record_id = f"{file} > {title} [{project}]"
                 results = _object_list(test, "results")
-                last_status = _text_field(results[-1], "status") if results else "skipped"
+                last_status = "skipped"
+                if results:
+                    final_result = results[-1]
+                    last_status = _text_field(final_result, "status")
                 status = PLAYWRIGHT_STATUSES.get(last_status, "unknown")
                 record = {"id": record_id, "status": status}
                 if requirement is not None:
