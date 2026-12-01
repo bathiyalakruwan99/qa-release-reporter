@@ -93,6 +93,8 @@ Result: open_blockers 2, pass_rate 11/12 = 0.9167, executed_coverage 2/3, exit 1
 
 `pytest` runs 36 tests; the last full run (2026-12-01) finished 36 passed.
 
+CI: `.github/workflows/tests.yml` runs the tests and the `--sample` report on Python 3.11 and 3.14 and keeps the report as an artifact for 7 days (not run yet — no remote).
+
 ## Limitations
 
 - No live Jira or API access; imports read files only.
