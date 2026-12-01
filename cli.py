@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from release_reporter.load import InputError
-from release_reporter.report import build_report, write_report
+from release_reporter.report import build_report, write_html_report, write_report
 
 
 INPUTS = ("tests", "issues", "requirements", "policy")
@@ -17,6 +17,7 @@ def main():
     for name in INPUTS:
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--out", type=Path, default=Path("reports/release-report.json"))
+    parser.add_argument("--html", type=Path, help="write an HTML report (default with --sample)")
     args = parser.parse_args()
     paths = {name: getattr(args, name) for name in INPUTS}
     if args.sample and any(paths.values()):
@@ -31,8 +32,15 @@ def main():
         return 2
 
     try:
+        html_path = args.html
+        if args.sample and html_path is None:
+            html_path = Path("reports/release-report.html")
+        if html_path is not None and html_path.resolve() == args.out.resolve():
+            raise InputError("--out and --html must use different paths")
         report = build_report(**paths)
         write_report(report, args.out)
+        if html_path is not None:
+            write_html_report(report, html_path)
     except (InputError, OSError) as error:
         print("error:", " ".join(str(error).splitlines()), file=sys.stderr)
         return 2

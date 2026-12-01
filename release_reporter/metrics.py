@@ -6,7 +6,7 @@ planned and unknown. Executed tests are passed plus failed. Pass rate is
 passed divided by executed. Blocked and not_run are reported separately.
 
 Requirement coverage is requirements with at least one linked test divided
-by all requirements. Executed coverage (D9) uses requirements with at least
+by all requirements. Executed coverage uses requirements with at least
 one linked passed or failed test over the same denominator. All rates are N/A
 when there are no planned tests, and a zero denominator also gives N/A.
 
@@ -27,7 +27,7 @@ DEFINITIONS = {
     "pass_rate": "Passed divided by executed. Blocked and not_run are reported separately.",
     "requirement_coverage": "Requirements with at least one linked test divided by all requirements.",
     "executed_coverage": (
-        "Requirements with at least one linked passed or failed test divided by all requirements (D9)."
+        "Requirements with at least one linked passed or failed test divided by all requirements."
     ),
     "open_blockers": "Number of issues with status open and blocking true.",
     "metric_values": (

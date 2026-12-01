@@ -1,13 +1,25 @@
-"""Build and write a JSON release report in a stable field order."""
+"""Build a release report and write it as JSON or HTML."""
 
 import json
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+
 from release_reporter.gates import evaluate_gates
 from release_reporter.load import load_issues, load_policy, load_requirements, load_tests
 from release_reporter.metrics import DEFINITIONS, calculate_metrics
+
+
+HTML_ENV = Environment(
+    loader=FileSystemLoader(Path(__file__).resolve().parent / "templates"),
+    autoescape=select_autoescape(["html", "j2"]),
+    undefined=StrictUndefined,
+    trim_blocks=True,
+    lstrip_blocks=True,
+    keep_trailing_newline=True,
+)
 
 
 def _issue_counts(issues, field):
@@ -56,3 +68,10 @@ def write_report(report, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_html_report(report, path):
+    html = HTML_ENV.get_template("report.html.j2").render(report)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
