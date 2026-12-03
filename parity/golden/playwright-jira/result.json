@@ -1,0 +1,21 @@
+{
+  "args": [
+    "--playwright",
+    "samples/playwright/results.json",
+    "--map",
+    "samples/playwright/requirement-map.json",
+    "--jira",
+    "samples/jira/issues.csv",
+    "--requirements",
+    "samples/requirements.json",
+    "--policy",
+    "samples/policy.json",
+    "--out",
+    "parity/golden/playwright-jira/out/release-report.json",
+    "--html",
+    "parity/golden/playwright-jira/out/release-report.html"
+  ],
+  "exitCode": 1,
+  "stdout": "open_blockers: 2 (NOT_MET)\r\npass_rate: 11/12 = 0.9167 (NOT_MET)\r\nexecuted_coverage: 2/3 = 0.6667 (NOT_MET)\r\nGates not met: open_blockers, pass_rate, executed_coverage (advisory � not a release approval).\r\n",
+  "stderr": ""
+}

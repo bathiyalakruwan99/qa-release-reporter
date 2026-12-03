@@ -1,0 +1,19 @@
+{
+  "args": [
+    "--tests",
+    "samples/tests.json",
+    "--jira",
+    "samples/jira/issues.csv",
+    "--requirements",
+    "samples/requirements.json",
+    "--policy",
+    "samples/policy.json",
+    "--out",
+    "parity/golden/jira/out/release-report.json",
+    "--html",
+    "parity/golden/jira/out/release-report.html"
+  ],
+  "exitCode": 1,
+  "stdout": "open_blockers: 2 (NOT_MET)\r\npass_rate: 1/2 = 0.5 (NOT_MET)\r\nexecuted_coverage: 1/3 = 0.3333 (NOT_MET)\r\nGates not met: open_blockers, pass_rate, executed_coverage (advisory � not a release approval).\r\n",
+  "stderr": ""
+}

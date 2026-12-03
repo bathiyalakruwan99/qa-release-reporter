@@ -1,0 +1,19 @@
+{
+  "args": [
+    "--tests",
+    "samples/tests.json",
+    "--issues",
+    "samples/issues.json",
+    "--requirements",
+    "samples/requirements.json",
+    "--policy",
+    "samples/policy.json",
+    "--html",
+    "parity/golden/error-same-out-and-html/out/release-report.json",
+    "--out",
+    "parity/golden/error-same-out-and-html/out/release-report.json"
+  ],
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "error: --out and --html must use different paths\r\n"
+}

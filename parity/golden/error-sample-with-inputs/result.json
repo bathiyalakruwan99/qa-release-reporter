@@ -1,0 +1,14 @@
+{
+  "args": [
+    "--sample",
+    "--tests",
+    "samples/tests.json",
+    "--out",
+    "parity/golden/error-sample-with-inputs/out/release-report.json",
+    "--html",
+    "parity/golden/error-sample-with-inputs/out/release-report.html"
+  ],
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "error: --sample cannot be combined with custom inputs\r\n"
+}
