@@ -1,0 +1,17 @@
+{
+  "args": [
+    "--tests",
+    "samples/missing.json",
+    "--issues",
+    "samples/issues.json",
+    "--requirements",
+    "samples/requirements.json",
+    "--policy",
+    "samples/policy.json",
+    "--out",
+    "parity/golden/error-missing-file/out/release-report.json"
+  ],
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "error: samples\\missing.json: [Errno 2] No such file or directory: 'samples\\\\missing.json'\r\n"
+}

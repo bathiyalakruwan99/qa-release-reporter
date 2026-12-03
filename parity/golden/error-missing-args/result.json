@@ -1,0 +1,11 @@
+{
+  "args": [
+    "--tests",
+    "samples/tests.json",
+    "--out",
+    "parity/golden/error-missing-args/out/release-report.json"
+  ],
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "error: missing required arguments --issues, --requirements, --policy\r\n"
+}

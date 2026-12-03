@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-03T16:45:44.330177+00:00",
+  "inputs": {
+    "tests": "samples\\tests.json",
+    "jira": "samples\\jira\\issues.csv",
+    "requirements": "samples\\requirements.json",
+    "policy": "samples\\policy.json"
+  },
+  "definitions": {
+    "test_statuses": "Valid statuses are passed, failed, blocked, and not_run. Other statuses raise unknown_status and count only in planned and unknown.",
+    "planned": "Number of distinct test IDs.",
+    "executed": "Passed plus failed tests.",
+    "pass_rate": "Passed divided by executed. Blocked and not_run are reported separately.",
+    "requirement_coverage": "Requirements with at least one linked test divided by all requirements.",
+    "executed_coverage": "Requirements with at least one linked passed or failed test divided by all requirements.",
+    "open_blockers": "Number of issues with status open and blocking true.",
+    "metric_values": "Counts have denominator 1. Rates are N/A when there are no planned tests or when the denominator is zero. Numeric values are rounded to four decimals. Gates compare against unrounded ratios.",
+    "imports": "Playwright JSON recursively imports nested suites as one test per spec and\nproject. The ID is \"<file> > <title> [<projectName>]\". The last result sets the\nstatus: passed stays passed, failed/timedOut/interrupted become failed, and\nskipped or an empty results list becomes not_run. Other statuses count as\nunknown. An expectedStatus of failed preserves this status and copies the\nfirst issue annotation description into known_issue when available. A final\npass after multiple results sets flaky to true and increments the flaky count.\nPass rate is still passed divided by executed tests. The first @R followed\nby digits on a spec supplies the requirement ID. Otherwise the optional\nfile-to-requirement map supplies it. Tests without either link count as\nunlinked and raise an informational unlinked_test issue.\n\nJira CSV uses UTF-8 with an optional BOM and requires Issue key, Summary,\nPriority, Status, Labels, Component/s, and Assignee. Issue key supplies the ID\nand Summary is preserved as literal text. Highest and Blocker map to critical,\nHigh to high, Medium to medium, and Low and Lowest to low. Other priorities\nraise unknown_priority and leave severity unset. Done, Closed, and Resolved\nmap to closed and all other statuses map to open. The release-blocker label\nsets blocking when present among comma- or whitespace-separated labels. The\nfirst comma-separated component supplies the module. An empty Assignee becomes\nUnassigned. For either import, duplicate IDs retain the first record and\nraise a data issue."
+  },
+  "metrics": {
+    "planned": {
+      "numerator": 4,
+      "denominator": 1,
+      "value": 4
+    },
+    "executed": {
+      "numerator": 2,
+      "denominator": 1,
+      "value": 2
+    },
+    "pass_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "requirement_coverage": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6667
+    },
+    "executed_coverage": {
+      "numerator": 1,
+      "denominator": 3,
+      "value": 0.3333
+    },
+    "open_blockers": {
+      "numerator": 2,
+      "denominator": 1,
+      "value": 2
+    }
+  },
+  "tests_by_status": {
+    "passed": 1,
+    "failed": 1,
+    "blocked": 1,
+    "not_run": 1,
+    "unknown": 0
+  },
+  "issues_by_severity": {
+    "critical": 1,
+    "high": 1,
+    "low": 1,
+    "medium": 1
+  },
+  "issues_by_status": {
+    "closed": 2,
+    "open": 2
+  },
+  "issues_by_module": {
+    "auth": 1,
+    "catalog": 1,
+    "checkout": 2
+  },
+  "issues_by_assignee": {
+    "Developer A": 2,
+    "Developer B": 1,
+    "Unassigned": 1
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Checkout",
+      "tests": 2,
+      "executed_tests": 2,
+      "covered": true,
+      "executed": true
+    },
+    {
+      "id": "R2",
+      "title": "Catalog",
+      "tests": 2,
+      "executed_tests": 0,
+      "covered": true,
+      "executed": false
+    },
+    {
+      "id": "R3",
+      "title": "Authentication",
+      "tests": 0,
+      "executed_tests": 0,
+      "covered": false,
+      "executed": false
+    }
+  ],
+  "data_issues": [],
+  "gates": [
+    {
+      "name": "open_blockers",
+      "threshold": 0,
+      "actual": 2,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    },
+    {
+      "name": "pass_rate",
+      "threshold": 0.95,
+      "actual": 0.5,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    },
+    {
+      "name": "executed_coverage",
+      "threshold": 0.9,
+      "actual": 0.3333,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    }
+  ],
+  "recommendation": "Gates not met: open_blockers, pass_rate, executed_coverage (advisory — not a release approval)."
+}

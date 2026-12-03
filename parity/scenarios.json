@@ -1,0 +1,16 @@
+{
+  "$comment": "CLI scenarios for the Python -> TypeScript port. parity/golden/<id>/ holds what the Python CLI produced (stdout, stderr, exit code, JSON and HTML report). The TypeScript CLI must reproduce them; only the generation timestamp may differ.",
+  "scenarios": [
+    { "id": "sample", "args": ["--sample"] },
+    { "id": "json-inputs", "args": ["--tests", "samples/tests.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] },
+    { "id": "json-inputs-html", "args": ["--tests", "samples/tests.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json", "--html", "@OUT/release-report.html"] },
+    { "id": "playwright-map", "args": ["--playwright", "samples/playwright/results.json", "--map", "samples/playwright/requirement-map.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] },
+    { "id": "playwright-no-map", "args": ["--playwright", "samples/playwright/results.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] },
+    { "id": "jira", "args": ["--tests", "samples/tests.json", "--jira", "samples/jira/issues.csv", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] },
+    { "id": "playwright-jira", "args": ["--playwright", "samples/playwright/results.json", "--map", "samples/playwright/requirement-map.json", "--jira", "samples/jira/issues.csv", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] },
+    { "id": "error-missing-args", "args": ["--tests", "samples/tests.json"] },
+    { "id": "error-sample-with-inputs", "args": ["--sample", "--tests", "samples/tests.json"] },
+    { "id": "error-same-out-and-html", "args": ["--tests", "samples/tests.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json", "--html", "@OUT/release-report.json"] },
+    { "id": "error-missing-file", "args": ["--tests", "samples/missing.json", "--issues", "samples/issues.json", "--requirements", "samples/requirements.json", "--policy", "samples/policy.json"] }
+  ]
+}

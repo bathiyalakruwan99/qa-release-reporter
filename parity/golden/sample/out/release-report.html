@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release quality report</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 1.25rem;
+      background: #fff;
+      color: #1e293b;
+      font: 1rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header { border-bottom: 2px solid #cbd5e1; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: .25rem 0; }
+    section { margin-block: 1.75rem; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; font-weight: 700; padding-block: .25rem; }
+    th, td { border-bottom: 1px solid #cbd5e1; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+    thead { background: #f1f5f9; }
+    .table-scroll { overflow-x: auto; }
+    .issue-tables {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    .gate-status { font-weight: 700; white-space: nowrap; }
+    .met { color: #166534; }
+    .not-met { color: #991b1b; }
+    li + li { margin-top: .35rem; }
+    @media print {
+      body { max-width: none; padding: 0; color: #000; font-size: 10pt; }
+      h2, caption { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-scroll { overflow: visible; }
+      .gate-status { color: inherit; }
+      .issue-tables { display: block; }
+      .issue-tables table + table { margin-top: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Release quality report</h1>
+    <p>Generated <time datetime="2026-12-03T16:45:43.246031+00:00">2026-12-03T16:45:43.246031+00:00</time></p>
+    <p>Advisory — not a release approval</p>
+  </header>
+  <main>
+    <section>
+      <h2>Recommendation</h2>
+      <p>Gates not met: open_blockers, pass_rate, executed_coverage (advisory — not a release approval).</p>
+    </section>
+    <section>
+      <h2>Gates</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Threshold</th>
+              <th scope="col">Actual</th>
+              <th scope="col">Status</th>
+              <th scope="col">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">open_blockers</th>
+              <td>0</td>
+              <td>
+                1
+              </td>
+              <td class="gate-status not-met">NOT MET</td>
+              <td>unrounded metric does not meet threshold</td>
+            </tr>
+            <tr>
+              <th scope="row">pass_rate</th>
+              <td>0.95</td>
+              <td>
+                0.5 (1/2)
+              </td>
+              <td class="gate-status not-met">NOT MET</td>
+              <td>unrounded metric does not meet threshold</td>
+            </tr>
+            <tr>
+              <th scope="row">executed_coverage</th>
+              <td>0.9</td>
+              <td>
+                0.3333 (1/3)
+              </td>
+              <td class="gate-status not-met">NOT MET</td>
+              <td>unrounded metric does not meet threshold</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Metrics</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Metric</th><th scope="col">Value (numerator/denominator)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">planned</th>
+            <td>4 (4/1)</td>
+          </tr>
+          <tr>
+            <th scope="row">executed</th>
+            <td>2 (2/1)</td>
+          </tr>
+          <tr>
+            <th scope="row">pass_rate</th>
+            <td>0.5 (1/2)</td>
+          </tr>
+          <tr>
+            <th scope="row">requirement_coverage</th>
+            <td>0.6667 (2/3)</td>
+          </tr>
+          <tr>
+            <th scope="row">executed_coverage</th>
+            <td>0.3333 (1/3)</td>
+          </tr>
+          <tr>
+            <th scope="row">open_blockers</th>
+            <td>1 (1/1)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+        <table>
+    <caption>Tests by status</caption>
+    <thead>
+      <tr><th scope="col">Status</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">passed</th><td>1</td></tr>
+      <tr><th scope="row">failed</th><td>1</td></tr>
+      <tr><th scope="row">blocked</th><td>1</td></tr>
+      <tr><th scope="row">not_run</th><td>1</td></tr>
+      <tr><th scope="row">unknown</th><td>0</td></tr>
+    </tbody>
+  </table>
+
+    </section>
+    <section>
+      <h2>Requirements</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Title</th>
+              <th scope="col">Tests</th>
+              <th scope="col">Executed tests</th>
+              <th scope="col">Covered</th>
+              <th scope="col">Executed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">R1</th>
+              <td>Checkout</td>
+              <td>2</td>
+              <td>2</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">R2</th>
+              <td>Catalog</td>
+              <td>2</td>
+              <td>0</td>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">R3</th>
+              <td>Authentication</td>
+              <td>0</td>
+              <td>0</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Issues</h2>
+      <div class="issue-tables">
+          <table>
+    <caption>By severity</caption>
+    <thead>
+      <tr><th scope="col">Severity</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">critical</th><td>1</td></tr>
+      <tr><th scope="row">medium</th><td>1</td></tr>
+    </tbody>
+  </table>
+
+          <table>
+    <caption>By status</caption>
+    <thead>
+      <tr><th scope="col">Status</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">closed</th><td>1</td></tr>
+      <tr><th scope="row">open</th><td>1</td></tr>
+    </tbody>
+  </table>
+
+          <table>
+    <caption>By module</caption>
+    <thead>
+      <tr><th scope="col">Module</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">catalog</th><td>1</td></tr>
+      <tr><th scope="row">checkout</th><td>1</td></tr>
+    </tbody>
+  </table>
+
+          <table>
+    <caption>By assignee</caption>
+    <thead>
+      <tr><th scope="col">Assignee</th><th scope="col">Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Developer A</th><td>1</td></tr>
+      <tr><th scope="row">Developer B</th><td>1</td></tr>
+    </tbody>
+  </table>
+
+      </div>
+    </section>
+    <section>
+      <h2>Data issues</h2>
+      <p>None</p>
+    </section>
+    <section>
+      <h2>Definitions</h2>
+      <ul>
+        <li><strong>test_statuses</strong> — Valid statuses are passed, failed, blocked, and not_run. Other statuses raise unknown_status and count only in planned and unknown.</li>
+        <li><strong>planned</strong> — Number of distinct test IDs.</li>
+        <li><strong>executed</strong> — Passed plus failed tests.</li>
+        <li><strong>pass_rate</strong> — Passed divided by executed. Blocked and not_run are reported separately.</li>
+        <li><strong>requirement_coverage</strong> — Requirements with at least one linked test divided by all requirements.</li>
+        <li><strong>executed_coverage</strong> — Requirements with at least one linked passed or failed test divided by all requirements.</li>
+        <li><strong>open_blockers</strong> — Number of issues with status open and blocking true.</li>
+        <li><strong>metric_values</strong> — Counts have denominator 1. Rates are N/A when there are no planned tests or when the denominator is zero. Numeric values are rounded to four decimals. Gates compare against unrounded ratios.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
