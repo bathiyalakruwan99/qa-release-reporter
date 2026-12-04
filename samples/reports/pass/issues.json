@@ -1,0 +1,10 @@
+[
+  {
+    "id": "SKYBUG-1",
+    "severity": "medium",
+    "status": "closed",
+    "blocking": false,
+    "module": "reservations",
+    "assignee": "Observatory UI Team"
+  }
+]

@@ -1,5 +1,7 @@
 # Learning guide: qa-release-reporter
 
+> **Version note (2026-12-04):** this guide was written for the Python v1, kept at tag `v1-python`. The code is now TypeScript (`src/`, `test/`). The business rules below still hold (the port matches the Python v1 golden files), but the file and function names are those of the Python version. A TypeScript rewrite of this guide is planned.
+
 > How this guide was made: drafted with AI assistance from the code as of 2026-12-01, then checked by script (every `file:line` exists and is in range; every function and test named exists). If code and guide disagree, the code wins. Run the commands yourself while reading.
 
 Release decisions need verifiable numbers for planned tests, executed tests, pass rate, requirement coverage, and open blocking defects. `qa-release-reporter` reads test results, defects, requirements, and a policy file (from native JSON or Playwright JSON and Jira CSV), computes each metric with explicit numerators and denominators, and evaluates release gates while recording every data problem it finds. It outputs an advisory JSON report, an optional self-contained HTML page, and a process exit code (`0`, `1`, or `2`)—never a final release approval.

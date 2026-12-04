@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ORBIT-1",
+    "title": "Reserve a telescope viewing slot"
+  },
+  {
+    "id": "ORBIT-2",
+    "title": "Reschedule an existing reservation"
+  },
+  {
+    "id": "ORBIT-3",
+    "title": "Send viewing weather alerts"
+  }
+]

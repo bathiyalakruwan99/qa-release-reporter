@@ -1,0 +1,6 @@
+{
+  "max_open_blockers": 0,
+  "min_pass_rate": 0.95,
+  "min_executed_coverage": 0.9,
+  "missing_data": "not_met"
+}
