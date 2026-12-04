@@ -1,0 +1,20 @@
+{
+  "name": "qa-release-reporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "report": "npm run build --silent && node dist/src/cli.js",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "parity": "npm run build --silent && node parity/check.mjs",
+    "samples": "npm run build --silent && node dist/src/samples.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "6.0.3"
+  }
+}

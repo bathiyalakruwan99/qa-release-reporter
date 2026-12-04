@@ -16,6 +16,6 @@
     "parity/golden/playwright-map/out/release-report.html"
   ],
   "exitCode": 1,
-  "stdout": "open_blockers: 1 (NOT_MET)\r\npass_rate: 11/12 = 0.9167 (NOT_MET)\r\nexecuted_coverage: 2/3 = 0.6667 (NOT_MET)\r\nGates not met: open_blockers, pass_rate, executed_coverage (advisory � not a release approval).\r\n",
+  "stdout": "open_blockers: 1 (NOT_MET)\r\npass_rate: 11/12 = 0.9167 (NOT_MET)\r\nexecuted_coverage: 2/3 = 0.6667 (NOT_MET)\r\nGates not met: open_blockers, pass_rate, executed_coverage (advisory — not a release approval).\r\n",
   "stderr": ""
 }

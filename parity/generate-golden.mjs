@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Records what the current CLI does for every scenario in parity/scenarios.json, as golden files.
 // Run once with the Python CLI before the TypeScript port; the port is checked against these files.
+// Historical: Python was retired after parity; check out tag v1-python to re-run it, and set
+// PYTHONIOENCODING=utf-8 so Windows does not record the em dash in stdout as U+FFFD.
 // Usage: node parity/generate-golden.mjs <command...>   e.g. node parity/generate-golden.mjs .venv/Scripts/python cli.py
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';

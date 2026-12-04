@@ -1,0 +1,22 @@
+[
+  {
+    "id": "CHECK-1",
+    "requirement": "ORBIT-1",
+    "status": "passed"
+  },
+  {
+    "id": "CHECK-2",
+    "requirement": "ORBIT-1",
+    "status": "passed"
+  },
+  {
+    "id": "CHECK-3",
+    "requirement": "ORBIT-2",
+    "status": "passed"
+  },
+  {
+    "id": "CHECK-4",
+    "requirement": "ORBIT-3",
+    "status": "passed"
+  }
+]

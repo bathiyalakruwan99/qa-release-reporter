@@ -1,9 +1,0 @@
-[project]
-name = "qa-release-reporter"
-version = "0.1.0"
-description = "Generate an advisory QA release report from JSON inputs."
-requires-python = ">=3.11"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]

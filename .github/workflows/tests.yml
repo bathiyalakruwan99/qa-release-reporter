@@ -12,24 +12,28 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-node@v7
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (36 ported from Python v1 + sample reproducibility)
+        run: npm test
+      - name: Golden parity with the Python v1 (11 scenarios, JSON and HTML)
+        run: npm run parity
+      - name: Committed sample dashboards match a fresh run
+        run: |
+          npm run samples
+          git diff --exit-code samples/reports
       - name: Sample report (gates not met, exit 1)
         run: |
           set +e
-          python cli.py --sample
+          npm run report --silent -- --sample --out reports
           test $? -eq 1
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.python-version == '3.14'
+        if: always()
         with:
           name: release-report
           path: reports/

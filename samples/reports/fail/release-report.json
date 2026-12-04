@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-01-01T00:00:00+00:00",
+  "inputs": {
+    "tests": "tests.json",
+    "issues": "issues.json",
+    "requirements": "requirements.json",
+    "policy": "policy.json"
+  },
+  "definitions": {
+    "test_statuses": "Valid statuses are passed, failed, blocked, and not_run. Other statuses raise unknown_status and count only in planned and unknown.",
+    "planned": "Number of distinct test IDs.",
+    "executed": "Passed plus failed tests.",
+    "pass_rate": "Passed divided by executed. Blocked and not_run are reported separately.",
+    "requirement_coverage": "Requirements with at least one linked test divided by all requirements.",
+    "executed_coverage": "Requirements with at least one linked passed or failed test divided by all requirements.",
+    "open_blockers": "Number of issues with status open and blocking true.",
+    "metric_values": "Counts have denominator 1. Rates are N/A when there are no planned tests or when the denominator is zero. Numeric values are rounded to four decimals. Gates compare against unrounded ratios."
+  },
+  "metrics": {
+    "planned": {
+      "numerator": 4,
+      "denominator": 1,
+      "value": 4
+    },
+    "executed": {
+      "numerator": 3,
+      "denominator": 1,
+      "value": 3
+    },
+    "pass_rate": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6667
+    },
+    "requirement_coverage": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "executed_coverage": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6667
+    },
+    "open_blockers": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1
+    }
+  },
+  "tests_by_status": {
+    "passed": 2,
+    "failed": 1,
+    "blocked": 1,
+    "not_run": 0,
+    "unknown": 0
+  },
+  "issues_by_severity": {
+    "critical": 1,
+    "medium": 1
+  },
+  "issues_by_status": {
+    "closed": 1,
+    "open": 1
+  },
+  "issues_by_module": {
+    "reservations": 1,
+    "weather alerts": 1
+  },
+  "issues_by_assignee": {
+    "Observatory Alerts Team": 1,
+    "Observatory UI Team": 1
+  },
+  "requirements": [
+    {
+      "id": "ORBIT-1",
+      "title": "Reserve a telescope viewing slot",
+      "tests": 2,
+      "executed_tests": 2,
+      "covered": true,
+      "executed": true
+    },
+    {
+      "id": "ORBIT-2",
+      "title": "Reschedule an existing reservation",
+      "tests": 1,
+      "executed_tests": 1,
+      "covered": true,
+      "executed": true
+    },
+    {
+      "id": "ORBIT-3",
+      "title": "Send viewing weather alerts",
+      "tests": 1,
+      "executed_tests": 0,
+      "covered": true,
+      "executed": false
+    }
+  ],
+  "data_issues": [],
+  "gates": [
+    {
+      "name": "open_blockers",
+      "threshold": 0,
+      "actual": 1,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    },
+    {
+      "name": "pass_rate",
+      "threshold": 0.95,
+      "actual": 0.6667,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    },
+    {
+      "name": "executed_coverage",
+      "threshold": 0.9,
+      "actual": 0.6667,
+      "status": "NOT_MET",
+      "reason": "unrounded metric does not meet threshold"
+    }
+  ],
+  "recommendation": "Gates not met: open_blockers, pass_rate, executed_coverage (advisory — not a release approval)."
+}

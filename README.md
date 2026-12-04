@@ -6,23 +6,35 @@ Imports tests, defects and requirements, computes release metrics with explicit 
 
 Release decisions need numbers that can be re-checked: what was planned, what executed, what passed, which requirements have coverage, and which blockers are open. This tool computes each metric from a stated numerator and denominator, applies gates from a policy file, and lists every data problem it finds instead of silently dropping it. The HTML report states at the top that the recommendation is advisory — not a release approval.
 
+## Status
+
+| Part | Status | Proof |
+|---|---|---|
+| Metrics, gates, data issues, Playwright JSON and Jira CSV importers | Implemented | `npm test`: 37 tests (36 ported from the Python v1 + 1 sample check) |
+| Parity with the Python v1 (JSON report, HTML report, stdout, exit codes) | Implemented | `npm run parity`: 11 of 11 scenarios in `parity/scenarios.json` |
+| HTML dashboard, pass and fail examples | Implemented | [pass](samples/reports/pass/release-report.html), [fail](samples/reports/fail/release-report.html); CI regenerates them and fails on any difference |
+| Reading live Jira or CI systems directly | Planned | inputs are files only |
+
 ## Quick start
 
-Python >= 3.11. Dependencies: Jinja2 3.1.6 (HTML rendering with autoescape on and StrictUndefined) and pytest 9.2.0.
+Node.js 22.13 or newer. No runtime dependencies; TypeScript and @types/node are the only dev dependencies.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1   # on Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-pytest
-python cli.py --sample
+npm ci
+npm test               # build + unit tests
+npm run parity         # compare with the Python v1 golden files
+npm run report -- --sample
 ```
 
-`--sample` runs the bundled fictional fixtures and writes `reports/release-report.json` and `reports/release-report.html`. If pytest's shared temp folder is locked (seen on one Windows machine), run `pytest --basetemp .pytest-tmp`.
+`--sample` runs the bundled fictional fixtures and writes `reports/release-report.json` and `reports/release-report.html`. `npm run samples` regenerates the pass and fail dashboards in `samples/reports/`.
+
+## How the port was proven
+
+Version 1 was Python (tag `v1-python`). Before the TypeScript port, `parity/generate-golden.mjs` ran the Python CLI on the 11 scenarios in `parity/scenarios.json` and stored the exit code, stdout, stderr and the JSON and HTML reports in `parity/golden/`. `parity/check.mjs` requires the TypeScript CLI to reproduce them; it normalises only line endings, the `generated_at` timestamp and machine-specific input paths, and checks that the OS error message names the missing file in the one missing-file case. The stdout golden files were recorded again with `PYTHONIOENCODING=utf-8`, because the first Windows recording had stored the em dash in the advisory line as `�`.
 
 ## Example
 
-The bundled policy is max_open_blockers 0, min_pass_rate 0.95, min_executed_coverage 0.9, missing_data "not_met". `python cli.py --sample` prints:
+The bundled policy is max_open_blockers 0, min_pass_rate 0.95, min_executed_coverage 0.9, missing_data "not_met". `npm run report -- --sample` prints:
 
 ```text
 open_blockers: 1 (NOT_MET)
@@ -69,14 +81,14 @@ Data issues — duplicate IDs, unknown statuses, unknown requirements, missing f
 
 ## Importers
 
-**Playwright** — `python cli.py --playwright <results.json> ...` reads Playwright's JSON reporter output. Nested suites are flattened to one test per spec and project (ID `<file> > <title> [<projectName>]`); the last result sets the status, so retries ending in a pass count as passed and are flagged flaky; a test marked `test.fail` keeps its expected failure, counts as failed, and carries the first issue annotation as a known issue. Requirement links come from `@R1`-style tags or a `--map` file keyed by spec file; tests without either are reported as unlinked. `samples/playwright/results.json` is a sanitized real report from the companion playwright-test-framework project: 12 tests, 11 passed, and 1 known-bug test marked `test.fail` that counts as failed with its issue annotation.
+**Playwright** — `npm run report -- --playwright <results.json> ...` reads Playwright's JSON reporter output. Nested suites are flattened to one test per spec and project (ID `<file> > <title> [<projectName>]`); the last result sets the status, so retries ending in a pass count as passed and are flagged flaky; a test marked `test.fail` keeps its expected failure, counts as failed, and carries the first issue annotation as a known issue. Requirement links come from `@R1`-style tags or a `--map` file keyed by spec file; tests without either are reported as unlinked. `samples/playwright/results.json` is a sanitized real report from the companion playwright-test-framework project: 12 tests, 11 passed, and 1 known-bug test marked `test.fail` that counts as failed with its issue annotation.
 
-**Jira** — `python cli.py --jira <issues.csv> ...` reads a CSV export with columns Issue key, Summary, Priority, Status, Labels, Component/s, Assignee. Priorities map Highest/Blocker → critical, High → high, Medium → medium, Low/Lowest → low (unknown priorities raise a data issue); statuses Done/Closed/Resolved → closed, everything else open; the label `release-blocker` makes an issue blocking. The bundled Jira sample is fictional.
+**Jira** — `npm run report -- --jira <issues.csv> ...` reads a CSV export with columns Issue key, Summary, Priority, Status, Labels, Component/s, Assignee. Priorities map Highest/Blocker → critical, High → high, Medium → medium, Low/Lowest → low (unknown priorities raise a data issue); statuses Done/Closed/Resolved → closed, everything else open; the label `release-blocker` makes an issue blocking. The bundled Jira sample is fictional.
 
 Running both importers together on the bundled samples:
 
 ```powershell
-python cli.py --playwright samples/playwright/results.json --map samples/playwright/requirement-map.json --jira samples/jira/issues.csv --requirements samples/requirements.json --policy samples/policy.json
+npm run report -- --playwright samples/playwright/results.json --map samples/playwright/requirement-map.json --jira samples/jira/issues.csv --requirements samples/requirements.json --policy samples/policy.json
 ```
 
 Result: open_blockers 2, pass_rate 11/12 = 0.9167, executed_coverage 2/3, exit 1.
@@ -91,9 +103,9 @@ Result: open_blockers 2, pass_rate 11/12 = 0.9167, executed_coverage 2/3, exit 1
 
 ## Tests
 
-`pytest` runs 36 tests; the last full run (2026-12-01) finished 36 passed.
+`npm test` runs 37 tests (the 36 Python tests ported one to one, plus a check that the committed sample dashboards match a fresh run); `npm run parity` checks 11 scenarios against the Python v1. Both passed locally on 2026-12-04.
 
-CI: `.github/workflows/tests.yml` runs the tests and the `--sample` report on Python 3.11 and 3.14 and keeps the report as an artifact for 7 days First run 2026-12-01: passed on both versions.
+CI: `.github/workflows/tests.yml` (Node 22) runs the tests, the parity check, a sample-dashboard reproducibility check and the `--sample` report, and keeps the report as an artifact for 7 days.
 
 ## Limitations
 
@@ -108,4 +120,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Learning guide
 
-[LEARNING.md](LEARNING.md) explains every source file, function, business rule and test for a reader new to Python.
+[LEARNING.md](LEARNING.md) explains every source file, function, business rule and test for a reader new to the project. It was written for the Python v1 (tag `v1-python`); a TypeScript rewrite of it is planned.

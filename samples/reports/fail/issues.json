@@ -1,0 +1,18 @@
+[
+  {
+    "id": "SKYBUG-1",
+    "severity": "medium",
+    "status": "closed",
+    "blocking": false,
+    "module": "reservations",
+    "assignee": "Observatory UI Team"
+  },
+  {
+    "id": "SKYBUG-2",
+    "severity": "critical",
+    "status": "open",
+    "blocking": true,
+    "module": "weather alerts",
+    "assignee": "Observatory Alerts Team"
+  }
+]
