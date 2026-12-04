@@ -30,7 +30,7 @@ jobs:
       - name: Sample report (gates not met, exit 1)
         run: |
           set +e
-          npm run report --silent -- --sample --out reports
+          npm run report --silent -- --sample
           test $? -eq 1
       - uses: actions/upload-artifact@v7
         if: always()
